@@ -1,138 +1,52 @@
 # Aurora Mobile Hub
 
-Welcome to **Aurora Mobile Hub**, a premium mobile phone e-commerce web application built with React and Vite. This project offers a modern, sleek, and user-friendly interface to browse, filter, and purchase the latest smartphones from top brands. It integrates Firebase for authentication and state management with Zustand, providing a seamless shopping experience.
+A responsive phone store demo built with **React, TypeScript, Zustand and Vite**. Browse eight fictional phones, narrow the selection by budget and brand, and try a shopping bag that remembers quantities after a refresh.
 
+![Desktop catalogue with brand filters, price sorting and illustrated phone cards](screenshots/catalog.png)
 
----
+## Try the shopping flow
 
-## Features
+1. Choose **Luma** and set the budget to ₹20,000. One phone matches.
+2. Clear the filters and save **Mist 5G** with the heart button.
+3. Open **Arc Pro**, add it to the bag and increase the quantity to two.
+4. Refresh the page. Check that the saved phone remains and the bag total is ₹93,998.
+5. Select **Demo checkout** to clear the bag.
 
-- **Browse Phones:** Explore a curated collection of premium mobile devices with detailed specifications and images.
-- **Advanced Filtering & Sorting:** Filter phones by brand, price, RAM, storage, battery, rating, colors, network, and discounts. Sort by popularity, price, rating, and newest arrivals.
-- **Responsive Design:** Fully responsive UI optimized for desktop and mobile devices with smooth animations using Framer Motion.
-- **Phone Detail Page:** View detailed information about each phone, including specs, pricing, reviews, and availability.
-- **Shopping Cart & Wishlist:** Add phones to your cart or wishlist with easy management.
-- **User Authentication:** Secure login and registration using Firebase Authentication with email/password and Google sign-in.
-- **User Profile:** View user details and logout functionality.
-- **SEO Optimized:** Enhanced SEO with meta tags, Open Graph, Twitter Cards, and structured data for better search engine visibility.
-- **Dark Mode Toggle:** (Removed as per user request)
-- **Smooth Navigation:** Client-side routing with React Router for fast and seamless page transitions.
+| Mobile catalogue | Phone details | Shopping bag |
+| --- | --- | --- |
+| ![Two-column mobile catalogue](screenshots/mobile.png) | ![Arc Pro specifications](screenshots/detail.png) | ![Two Arc Pro phones and the subtotal](screenshots/bag.png) |
 
----
+## How it works
 
-## Technologies Used
+- [Catalogue](src/catalog.ts) supplies sample specifications and prices in Indian rupees.
+- [Shopping logic](src/store.ts) handles saved phones and bag state. Zustand stores selections in the current browser's local storage.
+- [Interface](src/App.tsx) combines search, filters, sorting, product details and checkout. Try searching by model, brand or finish.
+- [Styles](src/styles.css) draw the phone illustrations and adapt the layout to different screen widths.
 
-- React 18
-- Vite
-- TypeScript
-- Firebase Authentication
-- Zustand (State Management)
-- Tailwind CSS (Styling)
-- Framer Motion (Animations)
-- React Router DOM (Routing)
-- Lucide React (Icons)
+The demo has no backend, Firebase sign-in, real payment processing or order fulfilment. Clearing browser storage removes saved selections.
 
----
+## Run locally
 
-## Getting Started
+Use Node.js 24 and npm. Open a terminal in the folder containing package.json and run
 
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/yourusername/aurora-mobile-hub.git
-cd aurora-mobile-hub
-```
-
-2. Install dependencies:
-
-```bash
-npm install
-# or
-yarn install
-```
-
-3. Configure Firebase:
-
-- Create a Firebase project at [https://console.firebase.google.com/](https://console.firebase.google.com/)
-- Enable Authentication (Email/Password and Google Sign-In)
-- Copy your Firebase config and update `src/firebase.ts`
-
-4. Run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) to view the app.
+Open the local URL printed by Vite. No API keys or database setup are required.
 
----
+## Check the project
 
-## Build & Deployment
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run the [catalogue and cart tests](tests/catalog.test.mjs) |
+| `npm run lint` | Check the React and TypeScript source with ESLint |
+| `npm run build` | Check types and create a production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-To create a production build:
+## Project background
 
-```bash
-npm run build
-# or
-yarn build
-```
+This AI-assisted rebuild follows the storefront concept in the [original repository](https://github.com/marellasiva/E-commerce). The supplied archive included build configuration but lacked the React source. The original README credited Marella Siva and the HTML metadata credited Donavalli Jayanth. The new interface, sample catalogue and tests were created for this demo.
 
-The build output will be in the `dist` folder, ready for deployment on platforms like Netlify or Vercel.
-
----
-
-## Deployment on Netlify
-
-- Connect your Git repository to Netlify.
-- Set the build command to `npm run build`.
-- Set the publish directory to `dist`.
-- Add a `_redirects` file in the `public` folder with the following content to support client-side routing:
-
-```
-/*    /index.html   200
-```
-
----
-
-## Folder Structure
-
-```
-src/
-├── components/       # Reusable UI components
-├── data/             # Static data like phone listings
-├── pages/            # Page components (Home, Phones, Profile, etc.)
-├── store/            # Zustand state management
-├── types/            # TypeScript types
-├── firebase.ts       # Firebase configuration and utilities
-├── App.tsx           # Main app component with routing
-└── main.tsx          # Entry point
-public/
-├── favicon.png       # Favicon used across the app
-└── logo.png          # Logo image
-```
-
----
-
-## Author
-
-**Marella Siva**  
-[https://marellasiva.github.io](https://marellasiva.github.io)
-
----
-
-## License
-
-This project is licensed under the MIT License.
-
----
-
-Thank you for exploring Aurora Mobile Hub! Feel free to contribute or raise issues.
+[GitHub profile of Marella Siva](https://github.com/marellasiva)
